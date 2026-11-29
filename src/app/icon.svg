@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg { fill: #f6f3ee; } .fg { fill: #1a1a1a; } .ac { fill: #1f3bd1; }
+    @media (prefers-color-scheme: dark) { .bg { fill: #121110; } .fg { fill: #ece7df; } .ac { fill: #9aabff; } }
+  </style>
+  <rect class="bg" width="64" height="64" rx="6"/>
+  <text class="fg" x="29" y="47" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="44" text-anchor="middle">S</text>
+  <circle class="ac" cx="48" cy="45" r="4"/>
+</svg>

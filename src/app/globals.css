@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* `dark:` utilities follow the site's theme toggle, not just the OS setting */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ── Design tokens — see .claude/skills/portfolio-design/SKILL.md ── */
+:root {
+  --paper: #f6f3ee;
+  --paper-2: #ede8e0;
+  --ink: #1a1a1a;
+  --muted: #5f5a54;
+  --rule: #d9d2c6;
+  --accent: #1f3bd1;
+  --danger: #b3261e;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #121110;
+  --paper-2: #1b1a18;
+  --ink: #ece7df;
+  --muted: #9e978d;
+  --rule: #2c2a27;
+  --accent: #9aabff;
+  --danger: #ff8a80;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --font-serif: var(--font-instrument), "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --tracking-label: 0.14em;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ── Layout ── */
+@utility shell {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* ── Type scale ── */
+@utility t-display {
+  font-family: var(--font-serif);
+  font-size: clamp(3.75rem, 13vw, 10rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+@utility t-h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 6.5vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+}
+@utility t-h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+@utility t-lead {
+  font-family: var(--font-serif);
+  font-size: clamp(1.375rem, 2.6vw, 1.875rem);
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+@utility t-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+/* ── Links: accent underline that draws in ── */
+@utility link-draw {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s var(--ease-editorial), color 0.2s ease;
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
+  }
+}
+
+/* ── Buttons ── */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding-inline: 1.375rem;
+  border-radius: 2px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  & svg {
+    transition: transform 0.3s var(--ease-editorial);
+  }
+  &:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+@utility btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  &:hover {
+    background: var(--accent);
+    color: var(--paper);
+  }
+}
+@utility btn-secondary {
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  &:hover {
+    border-color: var(--ink);
+  }
+}
+
+/* Lined notebook paper for empty project page */
+@utility notebook-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 2.25rem,
+    var(--rule) 2.25rem,
+    var(--rule) calc(2.25rem + 1px)
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
